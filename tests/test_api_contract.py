@@ -128,7 +128,15 @@ class ContractArtifactTests(unittest.TestCase):
         )
         self.assertEqual(
             create_style["properties"]["reference_images"]["maxItems"],
-            1,
+            8,
+        )
+        self.assertEqual(
+            create_style["properties"]["max_width"]["maximum"],
+            512.0,
+        )
+        self.assertEqual(
+            create_style["properties"]["max_height"]["maximum"],
+            512.0,
         )
         inference = openapi["components"]["schemas"]["ExternalInferenceInputNeo"]
         self.assertEqual(inference["properties"]["prompt"]["default"], "")
@@ -155,21 +163,17 @@ class ContractArtifactTests(unittest.TestCase):
     def test_llms_summary_matches_v2_auth_and_async_contracts(self):
         llms = (ROOT / "llms.txt").read_text()
 
-        self.assertIn("Invalid token on this endpoint -> 401 invalid_token.", llms)
+        self.assertIn("Invalid token -> 401 invalid_token.", llms)
         self.assertNotIn("Invalid token on this endpoint -> 403.", llms)
         self.assertIn(
             "v2 generation is always async",
             llms,
         )
         self.assertIn("Poll GET /v2/inferences/tasks/{task_id}", llms)
-        self.assertIn(
-            "recover the accepted task with GET /v2/inferences/tasks",
-            llms,
-        )
+        self.assertIn("GET /v2/inferences/tasks?limit=20", llms)
         self.assertIn("persist a unique Idempotency-Key", llms)
-        self.assertIn('"supports_frames_duration"', llms)
-        self.assertIn("updated_at is Unix seconds", llms)
-        self.assertIn('"reference_images": ["<base64>"] (exactly 1, required)', llms)
+        self.assertIn("`updated_at` Unix seconds", llms)
+        self.assertIn('(1–8 images, any size/aspect, required)', llms)
 
 
 if __name__ == "__main__":

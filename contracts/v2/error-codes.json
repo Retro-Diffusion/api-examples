@@ -29,6 +29,19 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "admin_only",
+      "description": "Admin only.",
+      "details_schema": null,
+      "endpoint_families": [
+        "public-api"
+      ],
+      "message": "Admin only.",
+      "retryable": false,
+      "status_code": 403
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "animated_input_not_supported",
       "description": "Animated input not supported.",
       "details_schema": null,
@@ -149,6 +162,214 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "blockgame_admission_failed",
+      "description": "Blockgame admission failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame admission failed.",
+      "retryable": false,
+      "status_code": 500
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_animate_failed",
+      "description": "Blockgame animate failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame animate failed.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_animation_not_found",
+      "description": "Blockgame animation not found.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame animation not found.",
+      "retryable": false,
+      "status_code": 404
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_edit_failed",
+      "description": "Blockgame edit failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame edit failed.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_failed",
+      "description": "Blockgame failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame failed.",
+      "retryable": false,
+      "status_code": 500
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_generation_not_found",
+      "description": "Blockgame generation not found.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame generation not found.",
+      "retryable": false,
+      "status_code": 404
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_image_not_found",
+      "description": "Blockgame image not found.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame image not found.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_not_a_model",
+      "description": "Blockgame not a model.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame not a model.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_operation_unavailable",
+      "description": "Blockgame operation unavailable.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame operation unavailable.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_prompt_required",
+      "description": "Blockgame prompt required.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame prompt required.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_recolor_failed",
+      "description": "Blockgame recolor failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame recolor failed.",
+      "retryable": false,
+      "status_code": 500
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_recolor_input_required",
+      "description": "Blockgame recolor input required.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame recolor input required.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_revise_failed",
+      "description": "Blockgame revise failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame revise failed.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_task_not_found",
+      "description": "Blockgame task not found.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame task not found.",
+      "retryable": false,
+      "status_code": 404
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_timeout",
+      "description": "Blockgame timeout.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame timeout.",
+      "retryable": false,
+      "status_code": 504
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_too_many_jobs",
+      "description": "Blockgame too many jobs.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame too many jobs.",
+      "retryable": false,
+      "status_code": 429
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "builtin_tool_contract_managed",
       "description": "Builtin tool contract managed.",
       "details_schema": null,
@@ -171,6 +392,20 @@
       "message": "The request conflicts with the current resource state.",
       "retryable": false,
       "status_code": 409
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "content_rejected",
+      "description": "The image model rejected this prompt or reference image as potentially sensitive.",
+      "details_schema": null,
+      "endpoint_families": [
+        "inferences",
+        "edit"
+      ],
+      "message": "The image model rejected this prompt or reference image as potentially sensitive.",
+      "retryable": false,
+      "status_code": 422
     },
     {
       "aliases": [],
@@ -1465,6 +1700,19 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "plan_slots_busy",
+      "description": "Both of your plan's API job slots stayed busy for 60 seconds. Retry after the time in Retry-After, or add balance to run more jobs at once.",
+      "details_schema": null,
+      "endpoint_families": [
+        "public-api"
+      ],
+      "message": "Both of your plan's API job slots stayed busy for 60 seconds. Retry after the time in Retry-After, or add balance to run more jobs at once.",
+      "retryable": true,
+      "status_code": 429
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "provider_busy",
       "description": "The generation provider is overloaded. Please try again in a few minutes.",
       "details_schema": null,
@@ -1473,6 +1721,19 @@
       ],
       "message": "The generation provider is overloaded. Please try again in a few minutes.",
       "retryable": true,
+      "status_code": 503
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "provider_quota_exhausted",
+      "description": "Animation generation is temporarily unavailable. Please try again later.",
+      "details_schema": null,
+      "endpoint_families": [
+        "inferences"
+      ],
+      "message": "Animation generation is temporarily unavailable. Please try again later.",
+      "retryable": false,
       "status_code": 503
     },
     {
@@ -1513,6 +1774,19 @@
       "message": "Too many requests.",
       "retryable": true,
       "status_code": 429
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "rd_core_edit_too_large",
+      "description": "Rd core edit too large.",
+      "details_schema": null,
+      "endpoint_families": [
+        "public-api"
+      ],
+      "message": "Rd core edit too large.",
+      "retryable": false,
+      "status_code": 400
     },
     {
       "aliases": [],
@@ -1774,6 +2048,20 @@
       "message": "Tool not found.",
       "retryable": false,
       "status_code": 404
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "unknown_stats_user",
+      "description": "Unknown stats user.",
+      "details_schema": null,
+      "endpoint_families": [
+        "authentication",
+        "users"
+      ],
+      "message": "Unknown stats user.",
+      "retryable": false,
+      "status_code": 400
     },
     {
       "aliases": [],

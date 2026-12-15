@@ -375,6 +375,10 @@
       },
       "AssistantTurnAccepted": {
         "properties": {
+          "billing": {
+            "title": "Billing",
+            "type": "object"
+          },
           "charged_usd": {
             "default": 0.0,
             "title": "Charged Usd",
@@ -395,6 +399,16 @@
           "turn_id": {
             "title": "Turn Id",
             "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Warnings",
+            "type": "array"
           }
         },
         "required": [
@@ -407,6 +421,10 @@
       },
       "AssistantTurnRead": {
         "properties": {
+          "billing": {
+            "title": "Billing",
+            "type": "object"
+          },
           "charged_usd": {
             "default": 0.0,
             "title": "Charged Usd",
@@ -458,6 +476,16 @@
             "format": "date-time",
             "title": "Updated At",
             "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Warnings",
+            "type": "array"
           }
         },
         "required": [
@@ -477,6 +505,104 @@
         ],
         "title": "BillingCanaryFaultMode",
         "type": "string"
+      },
+      "BlockgameJobInput": {
+        "additionalProperties": false,
+        "properties": {
+          "custom_id": {
+            "description": "Idempotency: the same id returns the same job.",
+            "maxLength": 200,
+            "title": "Custom Id",
+            "type": "string"
+          },
+          "image_index": {
+            "default": 0,
+            "description": "Which of the generation's images (textures) to start from.",
+            "maximum": 15.0,
+            "minimum": 0.0,
+            "title": "Image Index",
+            "type": "integer"
+          },
+          "operation": {
+            "enum": [
+              "revise",
+              "animate",
+              "edit"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "prompt": {
+            "default": "",
+            "description": "The change (revise, edit) or the motion (animate).",
+            "maxLength": 2000,
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "title": "BlockgameJobInput",
+        "type": "object"
+      },
+      "BlockgameRecolorInput": {
+        "additionalProperties": false,
+        "properties": {
+          "color_count": {
+            "maximum": 256.0,
+            "minimum": 2.0,
+            "title": "Color Count",
+            "type": "integer"
+          },
+          "dither_mode": {
+            "default": "none",
+            "enum": [
+              "none",
+              "bayer_2x2",
+              "bayer_4x4",
+              "bayer_8x8"
+            ],
+            "title": "Dither Mode",
+            "type": "string"
+          },
+          "dither_strength": {
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Dither Strength",
+            "type": "number"
+          },
+          "image_index": {
+            "default": 0,
+            "maximum": 15.0,
+            "minimum": 0.0,
+            "title": "Image Index",
+            "type": "integer"
+          },
+          "palette_image": {
+            "title": "Palette Image",
+            "type": "string"
+          },
+          "reference_image": {
+            "title": "Reference Image",
+            "type": "string"
+          },
+          "tool": {
+            "enum": [
+              "color_reducer",
+              "palette_converter",
+              "color_style_transfer",
+              "pixel_correction"
+            ],
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool"
+        ],
+        "title": "BlockgameRecolorInput",
+        "type": "object"
       },
       "ChatCompletionRequest": {
         "properties": {
@@ -819,6 +945,10 @@
             "title": "Balance Cost",
             "type": "number"
           },
+          "balance_cost_if_balance": {
+            "title": "Balance Cost If Balance",
+            "type": "number"
+          },
           "creditCost": {
             "default": 0,
             "title": "Creditcost",
@@ -859,6 +989,10 @@
           },
           "tool_id": {
             "title": "Tool Id",
+            "type": "string"
+          },
+          "would_use": {
+            "title": "Would Use",
             "type": "string"
           }
         },
@@ -937,12 +1071,20 @@
             "title": "Mask Image",
             "type": "string"
           },
+          "outpaint_context_height": {
+            "title": "Outpaint Context Height",
+            "type": "integer"
+          },
           "outpaint_context_left": {
             "title": "Outpaint Context Left",
             "type": "integer"
           },
           "outpaint_context_top": {
             "title": "Outpaint Context Top",
+            "type": "integer"
+          },
+          "outpaint_context_width": {
+            "title": "Outpaint Context Width",
             "type": "integer"
           },
           "output_image": {
@@ -1046,6 +1188,10 @@
             "title": "Base64 Images",
             "type": "array"
           },
+          "billing": {
+            "title": "Billing",
+            "type": "object"
+          },
           "charged": {
             "default": false,
             "title": "Charged",
@@ -1127,6 +1273,16 @@
           "tool_id": {
             "title": "Tool Id",
             "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Warnings",
+            "type": "array"
           }
         },
         "required": [
@@ -1146,6 +1302,10 @@
           "balance_cost": {
             "default": 0.0,
             "title": "Balance Cost",
+            "type": "number"
+          },
+          "balance_cost_if_balance": {
+            "title": "Balance Cost If Balance",
             "type": "number"
           },
           "creditCost": {
@@ -1197,6 +1357,10 @@
           "tool_id": {
             "title": "Tool Id",
             "type": "string"
+          },
+          "would_use": {
+            "title": "Would Use",
+            "type": "string"
           }
         },
         "required": [
@@ -1213,6 +1377,10 @@
       "ExternalEditToolTaskRead": {
         "description": "Status of an edit job started with POST /edit/tools/{tool_id}/tasks.\n\nWhen the job succeeds, result holds the hosted image in output_urls and\nbase64_images is empty.",
         "properties": {
+          "billing": {
+            "title": "Billing",
+            "type": "object"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -1227,6 +1395,7 @@
           "status": {
             "enum": [
               "pending",
+              "waiting_for_plan_slot",
               "running",
               "succeeded",
               "failed"
@@ -1242,6 +1411,16 @@
             "format": "date-time",
             "title": "Updated At",
             "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Warnings",
+            "type": "array"
           }
         },
         "required": [
@@ -1454,6 +1633,10 @@
       },
       "ExternalInferenceTaskRead": {
         "properties": {
+          "billing": {
+            "title": "Billing",
+            "type": "object"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -1468,6 +1651,7 @@
           "status": {
             "enum": [
               "pending",
+              "waiting_for_plan_slot",
               "running",
               "succeeded",
               "failed"
@@ -1483,6 +1667,16 @@
             "format": "date-time",
             "title": "Updated At",
             "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Warnings",
+            "type": "array"
           }
         },
         "required": [
@@ -1501,6 +1695,12 @@
           "apply_prompt_fixer": {
             "default": true,
             "title": "Apply Prompt Fixer",
+            "type": "boolean"
+          },
+          "auto_analyze": {
+            "default": false,
+            "description": "When true, automatically inspect reference_images with the vision style analyzer to populate unset reference_caption, user_prompt_template, llm_instructions, description, and transparency recommendations.",
+            "title": "Auto Analyze",
             "type": "boolean"
           },
           "description": {
@@ -1528,14 +1728,26 @@
             "title": "Llm Instructions",
             "type": "string"
           },
+          "max_height": {
+            "maximum": 512.0,
+            "minimum": 64.0,
+            "title": "Max Height",
+            "type": "integer"
+          },
+          "max_width": {
+            "maximum": 512.0,
+            "minimum": 64.0,
+            "title": "Max Width",
+            "type": "integer"
+          },
           "min_height": {
-            "maximum": 256.0,
+            "maximum": 512.0,
             "minimum": 64.0,
             "title": "Min Height",
             "type": "integer"
           },
           "min_width": {
-            "maximum": 256.0,
+            "maximum": 512.0,
             "minimum": 64.0,
             "title": "Min Width",
             "type": "integer"
@@ -1550,11 +1762,11 @@
             "type": "string"
           },
           "reference_images": {
-            "description": "Exactly one base64-encoded reference image is required.",
+            "description": "1 to 8 base64-encoded reference images of any size or aspect ratio.",
             "items": {
               "type": "string"
             },
-            "maxItems": 1,
+            "maxItems": 8,
             "minItems": 1,
             "title": "Reference Images",
             "type": "array"
@@ -1605,14 +1817,26 @@
             "title": "Llm Instructions",
             "type": "string"
           },
+          "max_height": {
+            "maximum": 512.0,
+            "minimum": 64.0,
+            "title": "Max Height",
+            "type": "integer"
+          },
+          "max_width": {
+            "maximum": 512.0,
+            "minimum": 64.0,
+            "title": "Max Width",
+            "type": "integer"
+          },
           "min_height": {
-            "maximum": 256.0,
+            "maximum": 512.0,
             "minimum": 64.0,
             "title": "Min Height",
             "type": "integer"
           },
           "min_width": {
-            "maximum": 256.0,
+            "maximum": 512.0,
             "minimum": 64.0,
             "title": "Min Width",
             "type": "integer"
@@ -1626,11 +1850,11 @@
             "type": "string"
           },
           "reference_images": {
-            "description": "Replace the style reference with exactly one base64-encoded image. Omit or use null to keep the current reference.",
+            "description": "Replace the style references with 1 to 8 base64-encoded images of any size. Omit or use null to keep the current references.",
             "items": {
               "type": "string"
             },
-            "maxItems": 1,
+            "maxItems": 8,
             "minItems": 1,
             "title": "Reference Images",
             "type": "array"
@@ -2172,12 +2396,20 @@
             "title": "Balance Cost",
             "type": "number"
           },
+          "balance_cost_if_balance": {
+            "title": "Balance Cost If Balance",
+            "type": "number"
+          },
           "base64_images": {
             "items": {
               "type": "string"
             },
             "title": "Base64 Images",
             "type": "array"
+          },
+          "billing": {
+            "title": "Billing",
+            "type": "object"
           },
           "created_at": {
             "format": "date-time",
@@ -2191,6 +2423,10 @@
           "downloadable_data": {
             "title": "Downloadable Data",
             "type": "object"
+          },
+          "inference_id": {
+            "title": "Inference Id",
+            "type": "string"
           },
           "input": {
             "$ref": "#/components/schemas/InferenceInput"
@@ -2247,6 +2483,10 @@
             },
             "title": "Warnings",
             "type": "array"
+          },
+          "would_use": {
+            "title": "Would Use",
+            "type": "string"
           }
         },
         "required": [
@@ -2281,10 +2521,26 @@
             "title": "Custom Id",
             "type": "string"
           },
+          "objects": {
+            "description": "Scenes only: the placed object ids to animate (up to 20).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Objects",
+            "type": "array"
+          },
           "prompt": {
             "description": "The motion to add (or the change to make), up to 250 characters.",
             "title": "Prompt",
             "type": "string"
+          },
+          "tiles": {
+            "description": "Scenes only: the tile ids to animate (up to 40). Priced per tile and object.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tiles",
+            "type": "array"
           },
           "version": {
             "description": "Version to animate (default: the newest).",
@@ -2342,6 +2598,12 @@
             "title": "Inference Id",
             "type": "string"
           },
+          "kind": {
+            "default": "model",
+            "description": "model (one object) or kit (a scene: modular tiles plus placed objects).",
+            "title": "Kind",
+            "type": "string"
+          },
           "prompt": {
             "title": "Prompt",
             "type": "string"
@@ -2386,11 +2648,50 @@
         "title": "LowPolyAssetRead",
         "type": "object"
       },
+      "LowPolyEditTilesInput": {
+        "additionalProperties": false,
+        "description": "Scenes: change the selected tiles (their sides keep joining their neighbours). Priced per tile.",
+        "properties": {
+          "custom_id": {
+            "maxLength": 128,
+            "title": "Custom Id",
+            "type": "string"
+          },
+          "prompt": {
+            "description": "What should change, up to 250 characters.",
+            "title": "Prompt",
+            "type": "string"
+          },
+          "tiles": {
+            "description": "The tile ids to edit (up to 40).",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Tiles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "prompt",
+          "tiles"
+        ],
+        "title": "LowPolyEditTilesInput",
+        "type": "object"
+      },
       "LowPolyEstimateInput": {
         "properties": {
           "asset_id": {
             "title": "Asset Id",
             "type": "string"
+          },
+          "items": {
+            "default": 1,
+            "description": "Scenes: how many tiles / objects an edit or animate job covers (priced per item).",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Items",
+            "type": "integer"
           },
           "operation": {
             "default": "generate",
@@ -2399,7 +2700,11 @@
               "revise",
               "animate",
               "split",
-              "rerig"
+              "rerig",
+              "extend",
+              "populate",
+              "edit",
+              "remove"
             ],
             "title": "Operation",
             "type": "string"
@@ -2434,6 +2739,11 @@
       },
       "LowPolyEstimateOutput": {
         "properties": {
+          "balance_cost_if_balance": {
+            "description": "The price if balance pays.",
+            "title": "Balance Cost If Balance",
+            "type": "number"
+          },
           "cost": {
             "title": "Cost",
             "type": "number"
@@ -2453,6 +2763,16 @@
           },
           "size_source": {
             "title": "Size Source",
+            "type": "string"
+          },
+          "usage_hint": {
+            "description": "How much plan or free usage the job takes: light, standard or heavy (null: no usage rate).",
+            "title": "Usage Hint",
+            "type": "string"
+          },
+          "would_use": {
+            "description": "How the job would be paid for right now: free, plan, balance or blocked (advisory).",
+            "title": "Would Use",
             "type": "string"
           }
         },
@@ -2474,7 +2794,7 @@
             "type": "string"
           },
           "target": {
-            "description": "Export target id (see GET /lowpoly/pricing export_targets).",
+            "description": "Export target id (see GET /lowpoly/pricing export_targets; scenes use scene_export_targets).",
             "title": "Target",
             "type": "string"
           },
@@ -2556,9 +2876,45 @@
         "title": "LowPolyExportTargetRead",
         "type": "object"
       },
+      "LowPolyExtendInput": {
+        "additionalProperties": false,
+        "description": "Scenes: add tiles (and variants of existing tiles) that join the ones already there.",
+        "properties": {
+          "custom_id": {
+            "maxLength": 128,
+            "title": "Custom Id",
+            "type": "string"
+          },
+          "prompt": {
+            "description": "What to add, up to 250 characters.",
+            "title": "Prompt",
+            "type": "string"
+          },
+          "reference_images": {
+            "description": "Up to 4 base64 images.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Reference Images",
+            "type": "array"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "title": "LowPolyExtendInput",
+        "type": "object"
+      },
       "LowPolyGenerateInput": {
         "additionalProperties": false,
         "properties": {
+          "chunk_size": {
+            "description": "Scenes: tile (grid cell) size in texels. Omit to pick one from the prompt.",
+            "maximum": 512.0,
+            "minimum": 32.0,
+            "title": "Chunk Size",
+            "type": "integer"
+          },
           "custom_id": {
             "description": "Idempotency key for retries.",
             "maxLength": 128,
@@ -2569,6 +2925,20 @@
             "description": "A palette image (base64 PNG, JPEG or WEBP, like input_palette on /inferences): the model is built with only its colors (up to 256; larger images are reduced). Revisions and animations keep the palette.",
             "title": "Input Palette",
             "type": "string"
+          },
+          "layer_height": {
+            "description": "Scenes: height of one storey (stacked layer of tiles), in texels. Omit to pick one from the prompt.",
+            "maximum": 256.0,
+            "minimum": 16.0,
+            "title": "Layer Height",
+            "type": "integer"
+          },
+          "player_height": {
+            "description": "Scenes: how tall a character is, in texels. Omit to pick one from the prompt.",
+            "maximum": 128.0,
+            "minimum": 8.0,
+            "title": "Player Height",
+            "type": "integer"
           },
           "prompt": {
             "description": "What to build, up to 250 characters.",
@@ -2609,13 +2979,45 @@
           },
           "style": {
             "default": "rd_lowpoly__detailed",
-            "description": "A Low-Poly style id from GET /lowpoly/pricing (rd_lowpoly__detailed, rd_lowpoly__blocky, ...). Lite styles (tier 'lite') cost less and are built by a lighter model; the model keeps its style's tier for everything done to it later.",
+            "description": "A Low-Poly style id from GET /lowpoly/pricing (rd_lowpoly__detailed, rd_lowpoly__blocky, ...). Lite styles (tier 'lite') cost less and are built by a lighter model; the model keeps its style's tier for everything done to it later. Scene styles (tier 'scene': rd_lowpoly__scene_detailed, rd_lowpoly__scene_blocky) build a whole environment instead: modular tiles plus objects (size and reference_models do not apply).",
             "maxLength": 64,
             "title": "Style",
             "type": "string"
           }
         },
         "title": "LowPolyGenerateInput",
+        "type": "object"
+      },
+      "LowPolyPopulateInput": {
+        "additionalProperties": false,
+        "description": "Scenes: design objects for the environment and scatter them over it.",
+        "properties": {
+          "add": {
+            "default": false,
+            "description": "Keep the scene's objects (where they are, with their edits and animations) and add new ones around them. Otherwise the new objects replace them.",
+            "title": "Add",
+            "type": "boolean"
+          },
+          "custom_id": {
+            "maxLength": 128,
+            "title": "Custom Id",
+            "type": "string"
+          },
+          "prompt": {
+            "description": "Optional direction, up to 250 characters, e.g. 'mostly pine trees and boulders'.",
+            "title": "Prompt",
+            "type": "string"
+          },
+          "reference_images": {
+            "description": "Up to 4 base64 images.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Reference Images",
+            "type": "array"
+          }
+        },
+        "title": "LowPolyPopulateInput",
         "type": "object"
       },
       "LowPolyPricingRead": {
@@ -2655,6 +3057,14 @@
             "title": "Rig Cost",
             "type": "number"
           },
+          "scene_export_targets": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/LowPolyExportTargetRead"
+            },
+            "title": "Scene Export Targets",
+            "type": "array"
+          },
           "sizes": {
             "items": {
               "type": "integer"
@@ -2668,6 +3078,17 @@
             },
             "title": "Styles",
             "type": "array"
+          },
+          "usage_hints": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "description": "Standard styles' usage hints by operation and size, shaped like prices (never the units).",
+            "title": "Usage Hints",
+            "type": "object"
           }
         },
         "required": [
@@ -2745,6 +3166,35 @@
         "title": "LowPolyRecolorInput",
         "type": "object"
       },
+      "LowPolyRemoveInput": {
+        "additionalProperties": false,
+        "description": "Scenes: delete tiles and placed objects (free). A tile takes its variants with it; when the scene's level\nused a deleted tile it is laid out again from the tiles left, and the objects are placed on it again.",
+        "properties": {
+          "custom_id": {
+            "maxLength": 128,
+            "title": "Custom Id",
+            "type": "string"
+          },
+          "objects": {
+            "description": "The object ids to delete (up to 20).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Objects",
+            "type": "array"
+          },
+          "tiles": {
+            "description": "The tile ids to delete (up to 40).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tiles",
+            "type": "array"
+          }
+        },
+        "title": "LowPolyRemoveInput",
+        "type": "object"
+      },
       "LowPolyRerigInput": {
         "additionalProperties": false,
         "properties": {
@@ -2801,6 +3251,62 @@
         "title": "LowPolyReviseInput",
         "type": "object"
       },
+      "LowPolySceneSettingsInput": {
+        "properties": {
+          "chunk_size": {
+            "maximum": 512.0,
+            "minimum": 32.0,
+            "title": "Chunk Size",
+            "type": "integer"
+          },
+          "layer_height": {
+            "maximum": 256.0,
+            "minimum": 16.0,
+            "title": "Layer Height",
+            "type": "integer"
+          },
+          "player_height": {
+            "maximum": 128.0,
+            "minimum": 8.0,
+            "title": "Player Height",
+            "type": "integer"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "title": "LowPolySceneSettingsInput",
+        "type": "object"
+      },
+      "LowPolySceneSettingsOutput": {
+        "properties": {
+          "chunk_size": {
+            "title": "Chunk Size",
+            "type": "integer"
+          },
+          "layer_height": {
+            "title": "Layer Height",
+            "type": "integer"
+          },
+          "player_height": {
+            "title": "Player Height",
+            "type": "integer"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunk_size",
+          "player_height",
+          "layer_height",
+          "source"
+        ],
+        "title": "LowPolySceneSettingsOutput",
+        "type": "object"
+      },
       "LowPolySizeInput": {
         "properties": {
           "prompt": {
@@ -2855,6 +3361,14 @@
             "maxLength": 128,
             "title": "Custom Id",
             "type": "string"
+          },
+          "objects": {
+            "description": "Scenes only: the placed object ids to make into separate models (default: all of them). Free for scenes.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Objects",
+            "type": "array"
           },
           "prompt": {
             "description": "How to split, up to 250 characters (optional). Without one, every separate object that makes sense becomes its own model.",
@@ -2918,6 +3432,22 @@
             "default": "standard",
             "title": "Tier",
             "type": "string"
+          },
+          "usage_hint": {
+            "description": "Usage hint for a generate at the default size.",
+            "title": "Usage Hint",
+            "type": "string"
+          },
+          "usage_hints": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "description": "How much plan or free usage each operation and size takes: light, standard or heavy (null when it has no usage rate), shaped like prices.",
+            "title": "Usage Hints",
+            "type": "object"
           }
         },
         "required": [
@@ -2990,6 +3520,11 @@
             "title": "Asset Id",
             "type": "string"
           },
+          "billing": {
+            "description": "How the job was paid for: source plan | free | balance | deferred, reason, plan job slots and plan usage left (%), balance charged and left.",
+            "title": "Billing",
+            "type": "object"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -2997,6 +3532,14 @@
           },
           "error": {
             "title": "Error",
+            "type": "object"
+          },
+          "items": {
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "Scene edit / animate: each selected item's result ({'tile:<id>' | 'object:<id>': {status, error?}}); you pay only for the ones that worked.",
+            "title": "Items",
             "type": "object"
           },
           "operation": {
@@ -3026,6 +3569,16 @@
             "format": "date-time",
             "title": "Updated At",
             "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Warnings",
+            "type": "array"
           }
         },
         "required": [
@@ -3313,6 +3866,40 @@
         ],
         "title": "RDModel"
       },
+      "ReferenceImageDiagnostic": {
+        "properties": {
+          "detected_upscale": {
+            "title": "Detected Upscale",
+            "type": "integer"
+          },
+          "has_alpha": {
+            "title": "Has Alpha",
+            "type": "boolean"
+          },
+          "native_size": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Native Size",
+            "type": "array"
+          },
+          "orig_size": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Orig Size",
+            "type": "array"
+          }
+        },
+        "required": [
+          "orig_size",
+          "detected_upscale",
+          "native_size",
+          "has_alpha"
+        ],
+        "title": "ReferenceImageDiagnostic",
+        "type": "object"
+      },
       "S3ImageStorageData": {
         "properties": {
           "s3_bucket": {
@@ -3348,6 +3935,140 @@
           }
         },
         "title": "StandardPixelFixerRequest",
+        "type": "object"
+      },
+      "StyleAnalysisResult": {
+        "properties": {
+          "background_mode": {
+            "default": "opaque",
+            "enum": [
+              "transparent",
+              "opaque",
+              "solid_color"
+            ],
+            "title": "Background Mode",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "force_bg_removal": {
+            "default": false,
+            "title": "Force Bg Removal",
+            "type": "boolean"
+          },
+          "layout_mode": {
+            "default": "single_asset",
+            "enum": [
+              "single_asset",
+              "scene",
+              "grid_sheet",
+              "turnaround_sheet",
+              "ui_or_icons"
+            ],
+            "title": "Layout Mode",
+            "type": "string"
+          },
+          "llm_instructions": {
+            "title": "Llm Instructions",
+            "type": "string"
+          },
+          "model_used": {
+            "default": "google/gemini-3.5-flash",
+            "title": "Model Used",
+            "type": "string"
+          },
+          "recommended_max_height": {
+            "default": 512,
+            "title": "Recommended Max Height",
+            "type": "integer"
+          },
+          "recommended_max_width": {
+            "default": 512,
+            "title": "Recommended Max Width",
+            "type": "integer"
+          },
+          "recommended_min_height": {
+            "default": 64,
+            "title": "Recommended Min Height",
+            "type": "integer"
+          },
+          "recommended_min_width": {
+            "default": 64,
+            "title": "Recommended Min Width",
+            "type": "integer"
+          },
+          "reference_caption": {
+            "title": "Reference Caption",
+            "type": "string"
+          },
+          "reference_diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceImageDiagnostic"
+            },
+            "title": "Reference Diagnostics",
+            "type": "array"
+          },
+          "solid_bg_color": {
+            "default": "",
+            "title": "Solid Bg Color",
+            "type": "string"
+          },
+          "style_name": {
+            "title": "Style Name",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "user_prompt_template": {
+            "title": "User Prompt Template",
+            "type": "string"
+          }
+        },
+        "required": [
+          "style_name",
+          "description",
+          "reference_caption",
+          "user_prompt_template",
+          "llm_instructions"
+        ],
+        "title": "StyleAnalysisResult",
+        "type": "object"
+      },
+      "StyleAnalyzeRequest": {
+        "properties": {
+          "reference_images": {
+            "description": "1 to 8 base64-encoded (or data URI) reference images of any size or aspect ratio.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Reference Images",
+            "type": "array"
+          },
+          "style_name": {
+            "default": "",
+            "title": "Style Name",
+            "type": "string"
+          },
+          "user_hint": {
+            "default": "",
+            "description": "Optional short plain-English description of what you want this style to generate.",
+            "title": "User Hint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference_images"
+        ],
+        "title": "StyleAnalyzeRequest",
         "type": "object"
       },
       "Substyle": {
@@ -3791,6 +4512,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -3826,11 +4548,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -4004,6 +4729,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -4039,11 +4765,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -4215,6 +4944,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -4250,11 +4980,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -4438,6 +5171,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -4473,11 +5207,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -4651,6 +5388,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -4686,11 +5424,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -4874,6 +5615,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -4909,11 +5651,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -5091,6 +5836,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -5126,11 +5872,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -5313,6 +6062,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -5348,11 +6098,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -5527,6 +6280,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -5562,11 +6316,1339 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/craft/generations/{inference_id}": {
+      "get": {
+        "description": "Read a Retro Craft generation's model JSON, textures, animations, and tags.",
+        "operationId": "read_generation_craft_generations__inference_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inference_id",
+            "required": true,
+            "schema": {
+              "title": "Inference Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read Generation",
+        "tags": [
+          "craft"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_found",
+          "payload_too_large",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/craft/generations/{inference_id}/animations/{name}": {
+      "delete": {
+        "operationId": "delete_animation_craft_generations__inference_id__animations__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inference_id",
+            "required": true,
+            "schema": {
+              "title": "Inference Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete Animation",
+        "tags": [
+          "craft"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_found",
+          "payload_too_large",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/craft/generations/{inference_id}/jobs": {
+      "post": {
+        "description": "Revise (models), animate (Mob and Item models) or edit (Blocks) a generation. Poll GET .../tasks/{task_id}.",
+        "operationId": "start_job_craft_generations__inference_id__jobs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inference_id",
+            "required": true,
+            "schema": {
+              "title": "Inference Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockgameJobInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Start Job",
+        "tags": [
+          "craft"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_found",
+          "payload_too_large",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/craft/generations/{inference_id}/recolor": {
+      "post": {
+        "description": "The image canvas's color tools (and, on Blocks, Pixel Correction) on a texture; a new generation.",
+        "operationId": "recolor_craft_generations__inference_id__recolor_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inference_id",
+            "required": true,
+            "schema": {
+              "title": "Inference Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockgameRecolorInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Recolor",
+        "tags": [
+          "craft"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_found",
+          "payload_too_large",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/craft/pricing": {
+      "get": {
+        "operationId": "get_pricing_craft_pricing_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get Pricing",
+        "tags": [
+          "craft"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_found",
+          "payload_too_large",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/craft/tasks/{task_id}": {
+      "get": {
+        "operationId": "read_task_craft_tasks__task_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "title": "Task Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read Task",
+        "tags": [
+          "craft"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_found",
+          "payload_too_large",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -5743,6 +7825,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -5752,6 +7835,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -5811,8 +7895,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -5832,6 +7918,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -6008,6 +8095,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -6017,6 +8105,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -6076,8 +8165,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -6097,6 +8188,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -6272,6 +8364,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -6281,6 +8374,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -6340,8 +8434,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -6361,6 +8457,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -6536,6 +8633,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -6545,6 +8643,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -6604,8 +8703,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -6625,6 +8726,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -6760,6 +8862,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -6769,6 +8872,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -6828,8 +8932,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -6849,6 +8955,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -7025,6 +9132,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -7034,6 +9142,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -7093,8 +9202,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -7114,6 +9225,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -7255,6 +9367,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -7264,6 +9377,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -7323,8 +9437,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -7344,6 +9460,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -7529,6 +9646,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -7538,6 +9656,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -7597,8 +9716,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -7618,6 +9739,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -7803,6 +9925,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -7812,6 +9935,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -7871,8 +9995,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -7892,6 +10018,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -8077,6 +10204,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -8086,6 +10214,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -8145,8 +10274,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -8166,6 +10297,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -8352,6 +10484,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -8361,6 +10494,7 @@
           "bad_request",
           "builtin_tool_contract_managed",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "edit_failed",
@@ -8420,8 +10554,10 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "scheduled_region_cancelled",
           "scheduled_region_job_cancel_failed",
@@ -8441,6 +10577,7 @@
           "stripe_customer_rebuild_failed",
           "too_many_gallery_images",
           "tool_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -8583,6 +10720,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -8593,6 +10731,7 @@
           "batch_gallery_folder_update_failed",
           "batch_inference_not_found",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "email_update_failed",
@@ -8628,14 +10767,18 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "provider_busy",
+          "provider_quota_exhausted",
           "provider_timeout",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
           "style_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -8797,6 +10940,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -8807,6 +10951,7 @@
           "batch_gallery_folder_update_failed",
           "batch_inference_not_found",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "email_update_failed",
@@ -8842,14 +10987,18 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "provider_busy",
+          "provider_quota_exhausted",
           "provider_timeout",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
           "style_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -9053,6 +11202,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -9063,6 +11213,7 @@
           "batch_gallery_folder_update_failed",
           "batch_inference_not_found",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "email_update_failed",
@@ -9098,14 +11249,18 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "provider_busy",
+          "provider_quota_exhausted",
           "provider_timeout",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
           "style_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -9281,6 +11436,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -9291,6 +11447,7 @@
           "batch_gallery_folder_update_failed",
           "batch_inference_not_found",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "email_update_failed",
@@ -9326,14 +11483,18 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "provider_busy",
+          "provider_quota_exhausted",
           "provider_timeout",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
           "style_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -9453,6 +11614,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -9463,6 +11625,7 @@
           "batch_gallery_folder_update_failed",
           "batch_inference_not_found",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "email_update_failed",
@@ -9498,14 +11661,18 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "provider_busy",
+          "provider_quota_exhausted",
           "provider_timeout",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
           "style_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -9609,6 +11776,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -9619,6 +11787,7 @@
           "batch_gallery_folder_update_failed",
           "batch_inference_not_found",
           "conflict",
+          "content_rejected",
           "credits_lookup_failed",
           "durable_dispatch_unavailable",
           "email_update_failed",
@@ -9654,14 +11823,18 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "provider_busy",
+          "provider_quota_exhausted",
           "provider_timeout",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
           "style_not_found",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -9862,6 +12035,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -9933,11 +12107,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -10106,6 +12283,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -10177,11 +12355,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -10355,6 +12536,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -10426,11 +12608,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -10626,6 +12811,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -10697,11 +12883,289 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/lowpoly/assets/{asset_id}/edit": {
+      "post": {
+        "description": "Scenes only: change the selected tiles (billed per tile; tiles that fail are refunded). Makes a new\nversion.",
+        "operationId": "edit_tiles_lowpoly_assets__asset_id__edit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "title": "Asset Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LowPolyEditTilesInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LowPolyTaskAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Edit Tiles",
+        "tags": [
+          "lowpoly"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "lowpoly_admission_failed",
+          "lowpoly_animate_failed",
+          "lowpoly_animation_not_found",
+          "lowpoly_asset_busy",
+          "lowpoly_asset_not_found",
+          "lowpoly_asset_not_ready",
+          "lowpoly_asset_required",
+          "lowpoly_delete_animation_failed",
+          "lowpoly_estimate_failed",
+          "lowpoly_export_error",
+          "lowpoly_export_failed",
+          "lowpoly_failed",
+          "lowpoly_generate_failed",
+          "lowpoly_invalid_export_target",
+          "lowpoly_invalid_palette",
+          "lowpoly_invalid_reference_image",
+          "lowpoly_invalid_style",
+          "lowpoly_not_rigged",
+          "lowpoly_prompt_required",
+          "lowpoly_recolor_failed",
+          "lowpoly_recolor_input_required",
+          "lowpoly_reference_image_too_large",
+          "lowpoly_rerig_failed",
+          "lowpoly_revise_failed",
+          "lowpoly_size_failed",
+          "lowpoly_split_failed",
+          "lowpoly_style_not_supported",
+          "lowpoly_task_not_found",
+          "lowpoly_timeout",
+          "lowpoly_too_many_jobs",
+          "lowpoly_unavailable",
+          "lowpoly_version_not_found",
+          "managed_checkout_unavailable",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_enough_balance",
+          "not_found",
+          "payload_too_large",
+          "payment_debt_outstanding",
+          "payment_method_setup_failed",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -10888,6 +13352,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -10959,11 +13424,564 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/lowpoly/assets/{asset_id}/extend": {
+      "post": {
+        "description": "Scenes only: add new tiles to a scene (e.g. \"add a river with bridges\"). Makes a new version.",
+        "operationId": "extend_lowpoly_assets__asset_id__extend_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "title": "Asset Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LowPolyExtendInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LowPolyTaskAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Extend",
+        "tags": [
+          "lowpoly"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "lowpoly_admission_failed",
+          "lowpoly_animate_failed",
+          "lowpoly_animation_not_found",
+          "lowpoly_asset_busy",
+          "lowpoly_asset_not_found",
+          "lowpoly_asset_not_ready",
+          "lowpoly_asset_required",
+          "lowpoly_delete_animation_failed",
+          "lowpoly_estimate_failed",
+          "lowpoly_export_error",
+          "lowpoly_export_failed",
+          "lowpoly_failed",
+          "lowpoly_generate_failed",
+          "lowpoly_invalid_export_target",
+          "lowpoly_invalid_palette",
+          "lowpoly_invalid_reference_image",
+          "lowpoly_invalid_style",
+          "lowpoly_not_rigged",
+          "lowpoly_prompt_required",
+          "lowpoly_recolor_failed",
+          "lowpoly_recolor_input_required",
+          "lowpoly_reference_image_too_large",
+          "lowpoly_rerig_failed",
+          "lowpoly_revise_failed",
+          "lowpoly_size_failed",
+          "lowpoly_split_failed",
+          "lowpoly_style_not_supported",
+          "lowpoly_task_not_found",
+          "lowpoly_timeout",
+          "lowpoly_too_many_jobs",
+          "lowpoly_unavailable",
+          "lowpoly_version_not_found",
+          "managed_checkout_unavailable",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_enough_balance",
+          "not_found",
+          "payload_too_large",
+          "payment_debt_outstanding",
+          "payment_method_setup_failed",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/lowpoly/assets/{asset_id}/populate": {
+      "post": {
+        "description": "Scenes only: make objects (props, plants, creatures) for the scene and place them in it. The prompt\n(optional) steers what to make. Makes a new version; split turns the objects into separate models.",
+        "operationId": "populate_lowpoly_assets__asset_id__populate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "title": "Asset Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LowPolyPopulateInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LowPolyTaskAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Populate",
+        "tags": [
+          "lowpoly"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "lowpoly_admission_failed",
+          "lowpoly_animate_failed",
+          "lowpoly_animation_not_found",
+          "lowpoly_asset_busy",
+          "lowpoly_asset_not_found",
+          "lowpoly_asset_not_ready",
+          "lowpoly_asset_required",
+          "lowpoly_delete_animation_failed",
+          "lowpoly_estimate_failed",
+          "lowpoly_export_error",
+          "lowpoly_export_failed",
+          "lowpoly_failed",
+          "lowpoly_generate_failed",
+          "lowpoly_invalid_export_target",
+          "lowpoly_invalid_palette",
+          "lowpoly_invalid_reference_image",
+          "lowpoly_invalid_style",
+          "lowpoly_not_rigged",
+          "lowpoly_prompt_required",
+          "lowpoly_recolor_failed",
+          "lowpoly_recolor_input_required",
+          "lowpoly_reference_image_too_large",
+          "lowpoly_rerig_failed",
+          "lowpoly_revise_failed",
+          "lowpoly_size_failed",
+          "lowpoly_split_failed",
+          "lowpoly_style_not_supported",
+          "lowpoly_task_not_found",
+          "lowpoly_timeout",
+          "lowpoly_too_many_jobs",
+          "lowpoly_unavailable",
+          "lowpoly_version_not_found",
+          "managed_checkout_unavailable",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_enough_balance",
+          "not_found",
+          "payload_too_large",
+          "payment_debt_outstanding",
+          "payment_method_setup_failed",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -11150,6 +14168,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -11221,11 +14240,289 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/lowpoly/assets/{asset_id}/remove": {
+      "post": {
+        "description": "Scenes only: delete tiles and placed objects (free). A tile takes its variants with it; when the scene's\nlevel used a deleted tile it is laid out again from the tiles left, and its objects are placed on it again.\nMakes a new version.",
+        "operationId": "remove_items_lowpoly_assets__asset_id__remove_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "title": "Asset Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LowPolyRemoveInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LowPolyTaskAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Remove Items",
+        "tags": [
+          "lowpoly"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "lowpoly_admission_failed",
+          "lowpoly_animate_failed",
+          "lowpoly_animation_not_found",
+          "lowpoly_asset_busy",
+          "lowpoly_asset_not_found",
+          "lowpoly_asset_not_ready",
+          "lowpoly_asset_required",
+          "lowpoly_delete_animation_failed",
+          "lowpoly_estimate_failed",
+          "lowpoly_export_error",
+          "lowpoly_export_failed",
+          "lowpoly_failed",
+          "lowpoly_generate_failed",
+          "lowpoly_invalid_export_target",
+          "lowpoly_invalid_palette",
+          "lowpoly_invalid_reference_image",
+          "lowpoly_invalid_style",
+          "lowpoly_not_rigged",
+          "lowpoly_prompt_required",
+          "lowpoly_recolor_failed",
+          "lowpoly_recolor_input_required",
+          "lowpoly_reference_image_too_large",
+          "lowpoly_rerig_failed",
+          "lowpoly_revise_failed",
+          "lowpoly_size_failed",
+          "lowpoly_split_failed",
+          "lowpoly_style_not_supported",
+          "lowpoly_task_not_found",
+          "lowpoly_timeout",
+          "lowpoly_too_many_jobs",
+          "lowpoly_unavailable",
+          "lowpoly_version_not_found",
+          "managed_checkout_unavailable",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_enough_balance",
+          "not_found",
+          "payload_too_large",
+          "payment_debt_outstanding",
+          "payment_method_setup_failed",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -11421,6 +14718,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -11492,11 +14790,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -11692,6 +14993,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -11763,11 +15065,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -11963,6 +15268,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -12034,11 +15340,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -12233,6 +15542,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -12304,11 +15614,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -12492,6 +15805,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -12563,11 +15877,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -12745,6 +16062,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -12816,11 +16134,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -13007,6 +16328,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -13078,11 +16400,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -13250,6 +16575,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -13321,11 +16647,271 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/lowpoly/scene-settings": {
+      "post": {
+        "description": "Pick a scene's chunk size, player height and layer height for a prompt (what omitting them would\nchoose); the ones you send are kept. Free.",
+        "operationId": "scene_settings_lowpoly_scene_settings_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LowPolySceneSettingsInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LowPolySceneSettingsOutput"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Scene Settings",
+        "tags": [
+          "lowpoly"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "lowpoly_admission_failed",
+          "lowpoly_animate_failed",
+          "lowpoly_animation_not_found",
+          "lowpoly_asset_busy",
+          "lowpoly_asset_not_found",
+          "lowpoly_asset_not_ready",
+          "lowpoly_asset_required",
+          "lowpoly_delete_animation_failed",
+          "lowpoly_estimate_failed",
+          "lowpoly_export_error",
+          "lowpoly_export_failed",
+          "lowpoly_failed",
+          "lowpoly_generate_failed",
+          "lowpoly_invalid_export_target",
+          "lowpoly_invalid_palette",
+          "lowpoly_invalid_reference_image",
+          "lowpoly_invalid_style",
+          "lowpoly_not_rigged",
+          "lowpoly_prompt_required",
+          "lowpoly_recolor_failed",
+          "lowpoly_recolor_input_required",
+          "lowpoly_reference_image_too_large",
+          "lowpoly_rerig_failed",
+          "lowpoly_revise_failed",
+          "lowpoly_size_failed",
+          "lowpoly_split_failed",
+          "lowpoly_style_not_supported",
+          "lowpoly_task_not_found",
+          "lowpoly_timeout",
+          "lowpoly_too_many_jobs",
+          "lowpoly_unavailable",
+          "lowpoly_version_not_found",
+          "managed_checkout_unavailable",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_enough_balance",
+          "not_found",
+          "payload_too_large",
+          "payment_debt_outstanding",
+          "payment_method_setup_failed",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -13503,6 +17089,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -13574,11 +17161,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -13754,6 +17344,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -13825,11 +17416,14 @@
           "payload_too_large",
           "payment_debt_outstanding",
           "payment_method_setup_failed",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -14006,6 +17600,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -14045,11 +17640,14 @@
           "pixel_fixer_output_too_large",
           "pixel_fixer_rate_limit_exceeded",
           "pixel_fixer_request_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -14226,6 +17824,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -14265,11 +17864,14 @@
           "pixel_fixer_output_too_large",
           "pixel_fixer_rate_limit_exceeded",
           "pixel_fixer_request_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -14407,6 +18009,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -14442,11 +18045,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -14456,7 +18062,7 @@
     },
     "/styles": {
       "post": {
-        "description": "Creates a user-owned style using the RD Pro template defaults. Only RD Pro editable fields are accepted in this endpoint. Exactly one reference image is required. Use the returned `prompt_style` value in /inferences.",
+        "description": "Creates a user-owned style using the RD Pro template defaults. Accepts 1 to 8 reference images of any size or aspect ratio and supports outputs up to 512x512. Set `auto_analyze: true` to automatically generate reference captions, prompt template, and transparency settings from your references. Use the returned `prompt_style` value in /inferences.",
         "operationId": "create_external_user_style_styles_post",
         "parameters": [
           {
@@ -14624,6 +18230,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -14659,11 +18266,235 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
+          "upstream_failure",
+          "usage_already_refunded",
+          "validation_error",
+          "webhook_processing_failed"
+        ]
+      }
+    },
+    "/styles/analyze": {
+      "post": {
+        "description": "Inspects 1 to 8 reference images of any size or aspect ratio and returns a ready-to-use My Style configuration (Borrow/Do-Not-Copy reference_caption, size-adaptable user_prompt_template, llm_instructions, transparency recommendation, native pixel diagnostics, and size bounds up to 512x512).",
+        "operationId": "analyze_external_style_references_styles_analyze_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-RD-Token",
+            "required": true,
+            "schema": {
+              "title": "X-Rd-Token",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StyleAnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StyleAnalysisResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Method not allowed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request identifier for support and log correlation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Analyze reference images to suggest a My Style setup",
+        "tags": [
+          "styles"
+        ],
+        "x-rd-error-codes": [
+          "account_deactivation_failed",
+          "admin_debug_only",
+          "admin_only",
+          "animated_input_not_supported",
+          "api_activity_not_found",
+          "api_token_create_failed",
+          "api_token_revoke_failed",
+          "api_tokens_lookup_failed",
+          "background_removal_failed",
+          "bad_request",
+          "conflict",
+          "credits_lookup_failed",
+          "durable_dispatch_unavailable",
+          "email_update_failed",
+          "forbidden",
+          "gone",
+          "idempotency_async_required",
+          "idempotency_backend_unavailable",
+          "idempotency_conflict",
+          "idempotency_fault_not_supported",
+          "internal_error",
+          "invalid_authentication",
+          "invalid_color_count",
+          "invalid_cursor",
+          "invalid_date_range",
+          "invalid_dimensions",
+          "invalid_idempotency_key",
+          "invalid_region_plan",
+          "invalid_source_media",
+          "invalid_stats_date_range",
+          "invalid_stats_surface",
+          "invalid_token",
+          "method_not_allowed",
+          "missing_dimensions",
+          "missing_input",
+          "missing_prompt",
+          "not_found",
+          "payload_too_large",
+          "plan_slots_busy",
+          "public_cover_upload_failed",
+          "rate_limited",
+          "rd_core_edit_too_large",
+          "request_timeout",
+          "service_unavailable",
+          "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -14853,6 +18684,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -14888,11 +18720,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -15071,6 +18906,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -15106,11 +18942,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -15297,6 +19136,7 @@
         "x-rd-error-codes": [
           "account_deactivation_failed",
           "admin_debug_only",
+          "admin_only",
           "animated_input_not_supported",
           "api_activity_not_found",
           "api_token_create_failed",
@@ -15332,11 +19172,14 @@
           "missing_prompt",
           "not_found",
           "payload_too_large",
+          "plan_slots_busy",
           "public_cover_upload_failed",
           "rate_limited",
+          "rd_core_edit_too_large",
           "request_timeout",
           "service_unavailable",
           "stripe_customer_rebuild_failed",
+          "unknown_stats_user",
           "upstream_failure",
           "usage_already_refunded",
           "validation_error",
@@ -15692,6 +19535,20 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "unknown_stats_user",
+      "description": "Unknown stats user.",
+      "details_schema": null,
+      "endpoint_families": [
+        "authentication",
+        "users"
+      ],
+      "message": "Unknown stats user.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "invalid_tool_function",
       "description": "Invalid tool function.",
       "details_schema": null,
@@ -15829,6 +19686,19 @@
         "edit"
       ],
       "message": "Palette too large.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "rd_core_edit_too_large",
+      "description": "Rd core edit too large.",
+      "details_schema": null,
+      "endpoint_families": [
+        "public-api"
+      ],
+      "message": "Rd core edit too large.",
       "retryable": false,
       "status_code": 400
     },
@@ -16121,6 +19991,110 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "blockgame_animate_failed",
+      "description": "Blockgame animate failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame animate failed.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_edit_failed",
+      "description": "Blockgame edit failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame edit failed.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_image_not_found",
+      "description": "Blockgame image not found.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame image not found.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_not_a_model",
+      "description": "Blockgame not a model.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame not a model.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_operation_unavailable",
+      "description": "Blockgame operation unavailable.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame operation unavailable.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_prompt_required",
+      "description": "Blockgame prompt required.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame prompt required.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_recolor_input_required",
+      "description": "Blockgame recolor input required.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame recolor input required.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_revise_failed",
+      "description": "Blockgame revise failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame revise failed.",
+      "retryable": false,
+      "status_code": 400
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "invalid_authentication",
       "description": "Authentication is required.",
       "details_schema": null,
@@ -16182,6 +20156,19 @@
         "public-api"
       ],
       "message": "Admin debug only.",
+      "retryable": false,
+      "status_code": 403
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "admin_only",
+      "description": "Admin only.",
+      "details_schema": null,
+      "endpoint_families": [
+        "public-api"
+      ],
+      "message": "Admin only.",
       "retryable": false,
       "status_code": 403
     },
@@ -16339,6 +20326,45 @@
         "lowpoly"
       ],
       "message": "Lowpoly animation not found.",
+      "retryable": false,
+      "status_code": 404
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_animation_not_found",
+      "description": "Blockgame animation not found.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame animation not found.",
+      "retryable": false,
+      "status_code": 404
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_generation_not_found",
+      "description": "Blockgame generation not found.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame generation not found.",
+      "retryable": false,
+      "status_code": 404
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_task_not_found",
+      "description": "Blockgame task not found.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame task not found.",
       "retryable": false,
       "status_code": 404
     },
@@ -16579,6 +20605,20 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "content_rejected",
+      "description": "The image model rejected this prompt or reference image as potentially sensitive.",
+      "details_schema": null,
+      "endpoint_families": [
+        "inferences",
+        "edit"
+      ],
+      "message": "The image model rejected this prompt or reference image as potentially sensitive.",
+      "retryable": false,
+      "status_code": 422
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "invalid_date_range",
       "description": "Invalid date range.",
       "details_schema": null,
@@ -16631,6 +20671,19 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "plan_slots_busy",
+      "description": "Both of your plan's API job slots stayed busy for 60 seconds. Retry after the time in Retry-After, or add balance to run more jobs at once.",
+      "details_schema": null,
+      "endpoint_families": [
+        "public-api"
+      ],
+      "message": "Both of your plan's API job slots stayed busy for 60 seconds. Retry after the time in Retry-After, or add balance to run more jobs at once.",
+      "retryable": true,
+      "status_code": 429
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "rate_limited",
       "description": "Too many requests.",
       "details_schema": null,
@@ -16652,6 +20705,19 @@
       ],
       "message": "Lowpoly too many jobs.",
       "retryable": true,
+      "status_code": 429
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_too_many_jobs",
+      "description": "Blockgame too many jobs.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame too many jobs.",
+      "retryable": false,
       "status_code": 429
     },
     {
@@ -17012,6 +21078,45 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "blockgame_admission_failed",
+      "description": "Blockgame admission failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame admission failed.",
+      "retryable": false,
+      "status_code": 500
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_failed",
+      "description": "Blockgame failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame failed.",
+      "retryable": false,
+      "status_code": 500
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_recolor_failed",
+      "description": "Blockgame recolor failed.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame recolor failed.",
+      "retryable": false,
+      "status_code": 500
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "background_removal_failed",
       "description": "Background removal failed.",
       "details_schema": null,
@@ -17116,6 +21221,19 @@
     {
       "aliases": [],
       "audience": "public",
+      "code": "provider_quota_exhausted",
+      "description": "Animation generation is temporarily unavailable. Please try again later.",
+      "details_schema": null,
+      "endpoint_families": [
+        "inferences"
+      ],
+      "message": "Animation generation is temporarily unavailable. Please try again later.",
+      "retryable": false,
+      "status_code": 503
+    },
+    {
+      "aliases": [],
+      "audience": "public",
       "code": "service_unavailable",
       "description": "The service is temporarily unavailable.",
       "details_schema": null,
@@ -17138,6 +21256,19 @@
       "message": "Lowpoly unavailable.",
       "retryable": true,
       "status_code": 503
+    },
+    {
+      "aliases": [],
+      "audience": "public",
+      "code": "blockgame_timeout",
+      "description": "Blockgame timeout.",
+      "details_schema": null,
+      "endpoint_families": [
+        "blockgame"
+      ],
+      "message": "Blockgame timeout.",
+      "retryable": false,
+      "status_code": 504
     },
     {
       "aliases": [],

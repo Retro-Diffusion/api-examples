@@ -53,6 +53,10 @@
       "code": "admin_debug_only",
       "status_code": 403
     },
+    "admin_only": {
+      "code": "admin_only",
+      "status_code": 403
+    },
     "animated_input_not_supported": {
       "code": "animated_input_not_supported",
       "status_code": 400
@@ -109,6 +113,70 @@
       "code": "billing_failed",
       "status_code": 500
     },
+    "blockgame_admission_failed": {
+      "code": "blockgame_admission_failed",
+      "status_code": 500
+    },
+    "blockgame_animate_failed": {
+      "code": "blockgame_animate_failed",
+      "status_code": 400
+    },
+    "blockgame_animation_not_found": {
+      "code": "blockgame_animation_not_found",
+      "status_code": 404
+    },
+    "blockgame_edit_failed": {
+      "code": "blockgame_edit_failed",
+      "status_code": 400
+    },
+    "blockgame_failed": {
+      "code": "blockgame_failed",
+      "status_code": 500
+    },
+    "blockgame_generation_not_found": {
+      "code": "blockgame_generation_not_found",
+      "status_code": 404
+    },
+    "blockgame_image_not_found": {
+      "code": "blockgame_image_not_found",
+      "status_code": 400
+    },
+    "blockgame_not_a_model": {
+      "code": "blockgame_not_a_model",
+      "status_code": 400
+    },
+    "blockgame_operation_unavailable": {
+      "code": "blockgame_operation_unavailable",
+      "status_code": 400
+    },
+    "blockgame_prompt_required": {
+      "code": "blockgame_prompt_required",
+      "status_code": 400
+    },
+    "blockgame_recolor_failed": {
+      "code": "blockgame_recolor_failed",
+      "status_code": 500
+    },
+    "blockgame_recolor_input_required": {
+      "code": "blockgame_recolor_input_required",
+      "status_code": 400
+    },
+    "blockgame_revise_failed": {
+      "code": "blockgame_revise_failed",
+      "status_code": 400
+    },
+    "blockgame_task_not_found": {
+      "code": "blockgame_task_not_found",
+      "status_code": 404
+    },
+    "blockgame_timeout": {
+      "code": "blockgame_timeout",
+      "status_code": 504
+    },
+    "blockgame_too_many_jobs": {
+      "code": "blockgame_too_many_jobs",
+      "status_code": 429
+    },
     "builtin_tool_contract_managed": {
       "code": "builtin_tool_contract_managed",
       "status_code": 400
@@ -125,9 +193,17 @@
       "code": "conflict",
       "status_code": 409
     },
+    "content_rejected": {
+      "code": "content_rejected",
+      "status_code": 422
+    },
     "credits_lookup_failed": {
       "code": "credits_lookup_failed",
       "status_code": 500
+    },
+    "deferred_account": {
+      "code": "deferred_account",
+      "status_code": 409
     },
     "durable_dispatch_unavailable": {
       "code": "durable_dispatch_unavailable",
@@ -157,6 +233,10 @@
       "code": "email_mismatch",
       "status_code": 403
     },
+    "email_not_verified": {
+      "code": "email_not_verified",
+      "status_code": 403
+    },
     "email_update_failed": {
       "code": "email_update_failed",
       "status_code": 500
@@ -169,6 +249,42 @@
       "code": "expansion_exceeds_context",
       "status_code": 400
     },
+    "expires_hours_invalid": {
+      "code": "expires_hours_invalid",
+      "status_code": 400
+    },
+    "extend_days_invalid": {
+      "code": "extend_days_invalid",
+      "status_code": 400
+    },
+    "external_credit_check_failed": {
+      "code": "external_credit_check_failed",
+      "status_code": 500
+    },
+    "external_credit_read_failed": {
+      "code": "external_credit_read_failed",
+      "status_code": 500
+    },
+    "external_credits_forbidden": {
+      "code": "external_credits_forbidden",
+      "status_code": 403
+    },
+    "external_credits_migration_required": {
+      "code": "external_credits_migration_required",
+      "status_code": 409
+    },
+    "external_credits_rate_limit_exceeded": {
+      "code": "external_credits_rate_limit_exceeded",
+      "status_code": 429
+    },
+    "external_credits_unavailable": {
+      "code": "external_credits_unavailable",
+      "status_code": 503
+    },
+    "external_user_not_found": {
+      "code": "external_user_not_found",
+      "status_code": 404
+    },
     "forbidden": {
       "code": "forbidden",
       "status_code": 403
@@ -176,6 +292,26 @@
     "fraud_detector_unavailable": {
       "code": "fraud_detector_unavailable",
       "status_code": 503
+    },
+    "free_bank_full": {
+      "code": "free_bank_full",
+      "status_code": 409
+    },
+    "free_claim_already_today": {
+      "code": "free_claim_already_today",
+      "status_code": 409
+    },
+    "free_claim_plan_active": {
+      "code": "free_claim_plan_active",
+      "status_code": 409
+    },
+    "free_claim_unavailable": {
+      "code": "free_claim_unavailable",
+      "status_code": 403
+    },
+    "free_usage_disabled": {
+      "code": "free_usage_disabled",
+      "status_code": 403
     },
     "gallery_image_dimensions_too_large": {
       "code": "gallery_image_dimensions_too_large",
@@ -232,6 +368,10 @@
     "insufficient_balance": {
       "code": "insufficient_balance",
       "status_code": 400
+    },
+    "insufficient_credits": {
+      "code": "insufficient_credits",
+      "status_code": 402
     },
     "internal_error": {
       "code": "internal_error",
@@ -533,6 +673,14 @@
       "code": "neural_worker_not_ready",
       "status_code": 503
     },
+    "no_current_period": {
+      "code": "no_current_period",
+      "status_code": 409
+    },
+    "no_plan": {
+      "code": "no_plan",
+      "status_code": 404
+    },
     "not_enough_balance": {
       "code": "not_enough_balance",
       "status_code": 402
@@ -540,6 +688,10 @@
     "not_found": {
       "code": "not_found",
       "status_code": 404
+    },
+    "nothing_to_revoke": {
+      "code": "nothing_to_revoke",
+      "status_code": 409
     },
     "outpaint_failed": {
       "code": "outpaint_failed",
@@ -581,8 +733,84 @@
       "code": "pixel_fixer_usage_unavailable",
       "status_code": 503
     },
+    "plan_already_active": {
+      "code": "plan_already_active",
+      "status_code": 409
+    },
+    "plan_billing_unavailable": {
+      "code": "plan_billing_unavailable",
+      "status_code": 502
+    },
+    "plan_cancel_pending": {
+      "code": "plan_cancel_pending",
+      "status_code": 409
+    },
+    "plan_card_in_use": {
+      "code": "plan_card_in_use",
+      "status_code": 409
+    },
+    "plan_catalog_unchanged": {
+      "code": "plan_catalog_unchanged",
+      "status_code": 400
+    },
+    "plan_not_active": {
+      "code": "plan_not_active",
+      "status_code": 409
+    },
+    "plan_not_found": {
+      "code": "plan_not_found",
+      "status_code": 404
+    },
+    "plan_payment_failed": {
+      "code": "plan_payment_failed",
+      "status_code": 402
+    },
+    "plan_payment_method_missing": {
+      "code": "plan_payment_method_missing",
+      "status_code": 402
+    },
+    "plan_price_invalid": {
+      "code": "plan_price_invalid",
+      "status_code": 400
+    },
+    "plan_price_needs_stripe_prices": {
+      "code": "plan_price_needs_stripe_prices",
+      "status_code": 400
+    },
+    "plan_price_unconfigured": {
+      "code": "plan_price_unconfigured",
+      "status_code": 503
+    },
+    "plan_slots_busy": {
+      "code": "plan_slots_busy",
+      "status_code": 429
+    },
+    "plan_slots_invalid": {
+      "code": "plan_slots_invalid",
+      "status_code": 400
+    },
+    "plan_unchanged": {
+      "code": "plan_unchanged",
+      "status_code": 409
+    },
+    "plan_units_invalid": {
+      "code": "plan_units_invalid",
+      "status_code": 400
+    },
+    "plans_not_available_for_account": {
+      "code": "plans_not_available_for_account",
+      "status_code": 403
+    },
+    "plans_unavailable": {
+      "code": "plans_unavailable",
+      "status_code": 403
+    },
     "provider_busy": {
       "code": "provider_busy",
+      "status_code": 503
+    },
+    "provider_quota_exhausted": {
+      "code": "provider_quota_exhausted",
       "status_code": 503
     },
     "provider_timeout": {
@@ -597,9 +825,21 @@
       "code": "rate_limited",
       "status_code": 429
     },
+    "rd_core_edit_too_large": {
+      "code": "rd_core_edit_too_large",
+      "status_code": 400
+    },
     "request_timeout": {
       "code": "request_timeout",
       "status_code": 504
+    },
+    "retention_offer_already_claimed": {
+      "code": "retention_offer_already_claimed",
+      "status_code": 409
+    },
+    "retention_offer_unavailable": {
+      "code": "retention_offer_unavailable",
+      "status_code": 409
     },
     "scheduled_region_cancelled": {
       "code": "scheduled_region_cancelled",
@@ -669,6 +909,18 @@
       "code": "stripe_customer_rebuild_failed",
       "status_code": 500
     },
+    "stripe_error": {
+      "code": "stripe_error",
+      "status_code": 502
+    },
+    "stripe_price_invalid": {
+      "code": "stripe_price_invalid",
+      "status_code": 400
+    },
+    "stripe_price_mismatch": {
+      "code": "stripe_price_mismatch",
+      "status_code": 400
+    },
     "style_not_found": {
       "code": "style_not_found",
       "status_code": 404
@@ -684,6 +936,14 @@
     "unauthorized": {
       "code": "unauthorized",
       "status_code": 403
+    },
+    "units_invalid": {
+      "code": "units_invalid",
+      "status_code": 400
+    },
+    "unknown_stats_user": {
+      "code": "unknown_stats_user",
+      "status_code": 400
     },
     "upstream_failure": {
       "code": "upstream_failure",
@@ -708,6 +968,10 @@
     "webhook_processing_failed": {
       "code": "webhook_processing_failed",
       "status_code": 500
+    },
+    "withdrawal_waiver_required": {
+      "code": "withdrawal_waiver_required",
+      "status_code": 400
     }
   },
   "schema_version": "2.0.0",

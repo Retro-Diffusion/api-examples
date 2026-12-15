@@ -299,13 +299,14 @@ RD model that runs entirely on Retro Diffusion's own GPUs.
 
 **RD Pro — highest quality.** The professional-grade model: the cleanest pixel work, the most
 detailed prompt following, and support for up to **9 reference images** to keep a character or
-art style consistent. Best for hero assets and matching an existing look. `$0.18`/image.
-Down to **12×12px** with **batch ≤ 16** (great for tiny sprites and icons): `rd_pro__default`,
+art style consistent. Best for hero assets, full scenes up to **512×512**, and matching an existing
+look. `$0.18`/image up to `256px`; `$0.26`/image above `256px` (up to `512px`).
+Down to **12×12px** and up to **512×512px** with **batch ≤ 16**: `rd_pro__default`,
 `rd_pro__painterly`, `rd_pro__fantasy`, `rd_pro__horror`, `rd_pro__scifi`, `rd_pro__simple`,
-`rd_pro__isometric`, `rd_pro__topdown`, `rd_pro__platformer` (12–256px).
-64–256px, batch ≤ 4: `rd_pro__dungeon_map`, `rd_pro__spritesheet`, `rd_pro__fps_weapon`, `rd_pro__typography`.
+`rd_pro__isometric`, `rd_pro__topdown`, `rd_pro__platformer` (12–512px).
+64–512px, batch ≤ 4: `rd_pro__dungeon_map`, `rd_pro__spritesheet`, `rd_pro__fps_weapon`, `rd_pro__typography`.
 256×256-only, batch ≤ 4: `rd_pro__hexagonal_tiles`, `rd_pro__ui_panel`, `rd_pro__inventory_items`.
-Require an input image: `rd_pro__pixelate` (16–256px, batch ≤ 16), `rd_pro__edit` (64–256px, batch ≤ 4).
+Require an input image: `rd_pro__pixelate` (16–512px, batch ≤ 16), `rd_pro__edit` (64–512px, batch ≤ 4).
 
 **RD Plus (API only)** — retired from the website, still fully available here at the same price. A quality all-rounder with the largest style library. 64–384px (low-res variants
 smaller), batch ≤ 16: `rd_plus__default`, `rd_plus__retro`, `rd_plus__watercolor`,
@@ -348,7 +349,7 @@ RD Pro spans everything from typography to first-person weapons to full inventor
 | --- | --- | --- |
 | `prompt` | string | Defaults to empty. Required only when the selected style's `prompt_requirement` says so; image-driven styles may accept an empty prompt. |
 | `prompt_style` | string | Style id (see above). Send it to select a style. |
-| `width`, `height` | int | **Required.** 12–512 overall; each style enforces tighter limits (most top out at 256 or 384; several RD Pro styles go down to 12). |
+| `width`, `height` | int | **Required.** 12–512 overall; RD Lite, RD Core, and RD Pro all reach 512×512 (fixed-size and legacy styles enforce tighter limits — check `GET /v2/styles/selector`). |
 | `num_images` | int | **Required.** Batch size — up to 16 for most styles (including the 12px-capable RD Pro styles), 4 for other RD Pro styles, 1 for animations. Values outside 1 to the style's `max_number_of_images` are clamped into that range (and priced at the clamped count) rather than rejected. |
 | `seed` | int | Optional. Same seed + settings ≈ same image. Omit for random. |
 | `input_image` | base64 | Optional img2img source (raw base64, **no** `data:` prefix, RGB). |
@@ -621,7 +622,7 @@ and free; these formulas are current at the time of writing:
 - **`rd_plus`** and **`rd_mini`:** `0.06 * num_images`
 - **Tiles** (`rd_tile__single_tile`, `tile_variation`, `tile_object`, `scene_object`): `0.06 * num_images`
 - **`rd_core`:** `0.10 * num_images` (flat at any size)
-- **`rd_pro`:** `0.18 * num_images` (`fps_weapon`: `0.25 * num_images`)
+- **`rd_pro`:** `0.18 * num_images` up to `256px`, `0.26 * num_images` above `256px` (up to `512px`)
 - **Advanced animations:** `0.14` (`custom_action` and `subtle_motion`: `0.25`; `rotate`: `0.10`)
 - **Animations:** `0.07` (`any_animation`, `big_animation` and `8_dir_rotation`: `0.25`)
 - **Tilesets** (`rd_tile__tileset` / `_advanced`): `0.10`
@@ -718,20 +719,23 @@ payload = {
     "name": "My RD Pro Style",                 # required
     "description": "A polished look for item art",
     "style_icon": "sparkles",
-    "reference_images": ["<base64>"],          # exactly 1; required when creating
+    "reference_images": ["<base64>"],          # 1 to 8 images of any size/aspect; required when creating
+    "auto_analyze": True,                      # optional: auto-fills unset captions, prompt template & transparency
     "user_prompt_template": "Pixel art styled {prompt}, with 1px outlines.",  # must contain {prompt}
     "force_palette": False,
     "force_bg_removal": False,
-    "min_width": 192,                          # optional forced size; both together, 64-256
-    "min_height": 192,
+    "min_width": 64,                           # optional range (64-512); omit max_* to force a fixed size
+    "min_height": 64,
+    "max_width": 512,
+    "max_height": 512,
 }
 # POST /v2/styles -> {"prompt_style": "user__my_rd_pro_style_1a2b3c4d", ...}
 # use that prompt_style in /v2/inferences.
 ```
 
-Creation requires exactly one reference image. `PATCH /v2/styles/{style_id}` updates the same
-fields (all optional; omit or use null to retain the current reference); `DELETE
-/v2/styles/{style_id}` removes it.
+Creation accepts **1 to 8** reference images of any size or aspect ratio and supports outputs up to
+`512×512`. `PATCH /v2/styles/{style_id}` updates the same fields (all optional; omit or use null to
+retain the current references); `DELETE /v2/styles/{style_id}` removes it.
 
 ## Assistant sessions (beta)
 
